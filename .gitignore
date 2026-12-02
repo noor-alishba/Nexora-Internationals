@@ -1,0 +1,20 @@
+node_modules
+.next
+out
+.env*.local
+.env
+*.tsbuildinfo
+next-env.d.ts
+
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+
+_backup_2026-12-02/
+_backup_2026-12-02_projects/
+Claude outputs/
+
+.vercel/
+

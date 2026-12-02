@@ -1,0 +1,1 @@
+Optional: drop custom UI sounds here (e.g. click.mp3) and register them in components/providers/SoundProvider.tsx with registerSample('click','/audio/click.mp3'). By default sounds are synthesised in lib/sound.ts — no files needed.
