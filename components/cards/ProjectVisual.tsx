@@ -20,6 +20,22 @@ export default function ProjectVisual({ project, className }: { project: Project
 
   const body = (() => {
     switch (project.visual) {
+      case "site":
+        // live website — a browser window with the project title only (no screenshot available)
+        return (
+          <g>
+            <rect x="40" y="44" width="400" height="230" rx="12" fill={c.panel} stroke={c.line} />
+            <rect x="40" y="44" width="400" height="30" rx="12" fill={c.bg} opacity=".55" />
+            <circle cx="58" cy="59" r="4" fill={c.accent2} opacity=".7" />
+            <circle cx="72" cy="59" r="4" fill={c.accent2} opacity=".45" />
+            <circle cx="86" cy="59" r="4" fill={c.accent2} opacity=".25" />
+            <rect x="110" y="51" width="250" height="16" rx="8" fill={c.bg} opacity=".6" />
+            <text x="240" y="168" textAnchor="middle" fontSize="30" fontWeight="700" fill={c.text} fontFamily="Space Grotesk Variable, sans-serif">{project.title}</text>
+            <text x="240" y="194" textAnchor="middle" fontSize="11" letterSpacing="2" fill={c.sub} fontFamily={font}>LIVE WEBSITE</text>
+            <rect x="190" y="214" width="100" height="28" rx="14" fill={c.accent} />
+            <text x="240" y="232" textAnchor="middle" fontSize="11" fill="#FFFFFF" fontFamily={font}>Visit site ↗</text>
+          </g>
+        );
       case "soc":
         return (
           <g>

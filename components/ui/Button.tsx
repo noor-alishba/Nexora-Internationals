@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, type ReactNode, type MouseEvent } from "react";
+import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { gsap } from "@/lib/gsap";
-import { cn, isFinePointer, prefersReducedMotion } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 type Variant = "red" | "white" | "outline-light" | "outline-dark" | "navy";
 
@@ -30,7 +29,10 @@ type Props = {
   ariaLabel?: string;
 };
 
-/** Magnetic button — pulls toward the cursor on desktop, plays UI sound via SoundProvider. */
+/**
+ * Button — hover feedback is visual only (colour, background, border, shadow and the arrow swap);
+ * the button itself never moves, scales or shifts layout. Plays UI sound via SoundProvider.
+ */
 export default function Button({
   href,
   children,
@@ -46,23 +48,8 @@ export default function Button({
 }: Props) {
   // The arrow marks the primary call-to-action only; secondary buttons stay plain.
   const showIcon = icon ?? sound === "cta";
-  const ref = useRef<HTMLSpanElement>(null);
-
-  const onMove = (e: MouseEvent) => {
-    if (!ref.current || !isFinePointer() || prefersReducedMotion()) return;
-    const r = ref.current.getBoundingClientRect();
-    gsap.to(ref.current, {
-      x: (e.clientX - (r.left + r.width / 2)) * 0.25,
-      y: (e.clientY - (r.top + r.height / 2)) * 0.35,
-      duration: 0.4,
-      ease: "power3.out",
-    });
-  };
-  const onLeave = () => ref.current && gsap.to(ref.current, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1,0.4)" });
-
   const inner = (
     <span
-      ref={ref}
       className={cn(
         "group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full px-7 py-4 font-display text-[15px] font-semibold tracking-tight transition-colors duration-300",
         styles[variant],
@@ -84,18 +71,18 @@ export default function Button({
   if (href) {
     if (external)
       return (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={wrapper} onMouseMove={onMove} onMouseLeave={onLeave} data-sound={sound} aria-label={ariaLabel}>
+        <a href={href} target="_blank" rel="noopener noreferrer" className={wrapper} data-sound={sound} aria-label={ariaLabel}>
           {inner}
         </a>
       );
     return (
-      <Link href={href} className={wrapper} onMouseMove={onMove} onMouseLeave={onLeave} data-sound={sound} aria-label={ariaLabel}>
+      <Link href={href} className={wrapper} data-sound={sound} aria-label={ariaLabel}>
         {inner}
       </Link>
     );
   }
   return (
-    <button type={type} disabled={disabled} onClick={onClick} className={wrapper} onMouseMove={onMove} onMouseLeave={onLeave} data-sound={sound} aria-label={ariaLabel}>
+    <button type={type} disabled={disabled} onClick={onClick} className={wrapper} data-sound={sound} aria-label={ariaLabel}>
       {inner}
     </button>
   );

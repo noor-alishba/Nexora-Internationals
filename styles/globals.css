@@ -157,11 +157,6 @@
   }
 }
 
-/* Custom cursor is hidden for touch & reduced motion */
-@media (hover: none), (pointer: coarse) {
-  .cursor-ring { display: none !important; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

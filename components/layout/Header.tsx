@@ -96,7 +96,7 @@ export default function Header() {
               title="Chat on WhatsApp"
               className="group relative z-10 hidden sm:block"
             >
-              <WhatsAppBadge className="relative h-11 w-11 shadow-[0_8px_24px_-8px_rgba(37,211,102,.8)] transition-transform duration-300 group-hover:scale-105" />
+              <WhatsAppBadge className="relative h-11 w-11 shadow-[0_8px_24px_-8px_rgba(37,211,102,.8)] transition-opacity duration-300 group-hover:opacity-90" />
             </a>
             <div className="hidden lg:block">
               <Button href="/contact" sound="cta" className="px-5 py-3 text-sm">Start a Project</Button>

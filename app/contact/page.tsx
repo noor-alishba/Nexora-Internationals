@@ -41,7 +41,7 @@ export default function ContactPage() {
               {cards.map(({ icon: Icon, label, value, href, color }, i) => {
                 const inner = (
                   <>
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-red text-white transition-transform duration-300 group-hover:scale-105" style={color ? { backgroundColor: color } : undefined}><Icon className={color ? "h-6 w-6" : "h-5 w-5"} /></span>
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-red text-white" style={color ? { backgroundColor: color } : undefined}><Icon className={color ? "h-6 w-6" : "h-5 w-5"} /></span>
                     <span>
                       <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">{label}</span>
                       <span className="mt-1 block break-all text-lg font-medium">{value}</span>

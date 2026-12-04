@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import NetworkCanvas from "@/components/animations/NetworkCanvas";
 import HorizonBackdrop from "@/components/sections/HorizonBackdrop";
+import HeroLogo from "@/components/sections/HeroLogo";
 import SplitReveal from "@/components/animations/SplitReveal";
 import Button from "@/components/ui/Button";
 import { gsap } from "@/lib/gsap";
@@ -15,6 +16,7 @@ const words = ["AI agents", "automation workflows", "custom software", "web plat
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
+  const logoAlign = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(0);
   const reduce = useReducedMotionSafe();
 
@@ -23,6 +25,50 @@ export default function Hero() {
     const id = window.setInterval(() => setW((v) => (v + 1) % words.length), 2400);
     return () => window.clearInterval(id);
   }, [reduce]);
+
+  // Desktop two-column layout: centre the emblem on the heading + paragraph + buttons
+  // (not on the whole column, which also holds the "We build" line on narrower desktops).
+  useEffect(() => {
+    const el = root.current;
+    const box = logoAlign.current;
+    const h1 = el?.querySelector("h1");
+    const actions = el?.querySelector("[data-hero-actions]");
+    if (!el || !box || !h1 || !actions) return;
+    const mq = window.matchMedia("(min-width: 1024px)");
+    let raf = 0;
+    const align = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const l = box.getBoundingClientRect();
+        // small upward lift so the whole orbit composition sits visually centred, not low
+        const lift = Math.round(l.height * (mq.matches ? 0.06 : 0.04));
+        if (!mq.matches) {
+          box.style.transform = `translateY(${-lift}px)`;
+          box.dataset.offset = String(-lift);
+          return;
+        }
+        const prev = Number(box.dataset.offset || 0);
+        const a = h1.getBoundingClientRect();
+        const b = actions.getBoundingClientRect();
+        const offset = Math.round((a.top + b.bottom) / 2 - ((l.top + l.bottom) / 2 - prev)) - lift;
+        box.dataset.offset = String(offset);
+        box.style.transform = `translateY(${offset}px)`;
+      });
+    };
+    align();
+    const ro = new ResizeObserver(align);
+    ro.observe(h1);
+    ro.observe(box);
+    mq.addEventListener("change", align);
+    window.addEventListener("resize", align, { passive: true });
+    document.fonts?.ready.then(align);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      mq.removeEventListener("change", align);
+      window.removeEventListener("resize", align);
+    };
+  }, []);
 
   useEffect(() => {
     const el = root.current;
@@ -64,21 +110,23 @@ export default function Hero() {
         ))}
       </div>
 
-      <div data-hero-content className="container-site relative">
+      <div data-hero-content className="container-site relative grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 xl:gap-14">
+        {/* left column — text sits in from the page edge, toward the column's centre */}
+        <div className="md:pl-6 lg:pl-10 xl:pl-16">
         <SplitReveal
           as="h1"
           immediate
           delay={0.45}
           text="Technology for the *next* *era* of growth & innovation."
-          className="max-w-[16ch] text-display-xl"
+          className="max-w-[16ch] text-display-xl lg:text-[clamp(3.5rem,6vw,6rem)]"
         />
 
-        <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 0.8 }} className="mt-10 grid max-w-5xl gap-10 md:grid-cols-[1.2fr_1fr] md:items-end">
+        <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 0.8 }} className="mt-10 grid max-w-5xl gap-10 md:grid-cols-[1.2fr_1fr] md:items-end lg:grid-cols-1 xl:grid-cols-[1.2fr_1fr]">
           <div>
             <p className="max-w-xl text-lg leading-relaxed text-white/75 md:text-xl">
               Nexora Internationals designs and builds AI solutions, intelligent automation, custom software and high-performance websites for businesses ready to move faster.
             </p>
-            <div className="mt-9 flex flex-wrap gap-4">
+            <div data-hero-actions className="mt-9 flex flex-wrap gap-4">
               <Button href="/contact" sound="cta">Start Your Project</Button>
               <Button href="/services" variant="outline-light">Explore Services</Button>
             </div>
@@ -101,6 +149,19 @@ export default function Hero() {
             </div>
           </div>
         </motion.div>
+        </div>
+
+        {/* right column — Nexora technology-sphere emblem, kept centred on heading + paragraph + buttons */}
+        <div ref={logoAlign}>
+        <motion.div
+          initial={reduce ? false : { opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.7, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto w-full max-w-[280px] sm:max-w-[360px] lg:w-[84%] lg:max-w-[560px] xl:w-[88%]"
+        >
+          <HeroLogo />
+        </motion.div>
+        </div>
       </div>
 
       <a href="#intro" className="absolute bottom-10 left-5 hidden sm:left-8 lg:left-12 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-white/50 hover:text-white md:flex" aria-label="Scroll to content">

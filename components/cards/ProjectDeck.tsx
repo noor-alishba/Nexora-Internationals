@@ -103,14 +103,20 @@ export default function ProjectDeck({ projects, dark = true }: { projects: Proje
           >
             <p className={cn("font-mono text-xs uppercase tracking-[0.2em]", dark ? "text-blue-300" : "text-blue-600")}>{p.category}</p>
             <h3 className={cn("mt-4 text-display-md", dark ? "text-white" : "text-navy-900")}>{p.title}</h3>
-            <p className={cn("mt-5 max-w-xl text-lg leading-relaxed", dark ? "text-white/70" : "text-navy-900/70")}>{p.summary}</p>
-            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
-              {p.tech.map((t) => (
-                <li key={t} className={cn("chip", dark ? "border-white/15 text-white/80" : "border-navy-900/15 text-navy-900/80")}>{t}</li>
-              ))}
-            </ul>
+            {p.summary && <p className={cn("mt-5 max-w-xl text-lg leading-relaxed", dark ? "text-white/70" : "text-navy-900/70")}>{p.summary}</p>}
+            {p.tech.length > 0 && (
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
+                {p.tech.map((t) => (
+                  <li key={t} className={cn("chip", dark ? "border-white/15 text-white/80" : "border-navy-900/15 text-navy-900/80")}>{t}</li>
+                ))}
+              </ul>
+            )}
             <div className="mt-8 flex flex-wrap gap-3">
-              {p.kind === "client" ? (
+              {p.externalUrl ? (
+                <a href={p.externalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-red px-5 py-3 font-display text-sm font-semibold text-white transition-colors hover:bg-red-700" data-sound="cta">
+                  <ExternalLink className="h-4 w-4" /> Visit Website
+                </a>
+              ) : p.kind === "client" ? (
                 <Link href={`/projects/${p.id}`} className="group/cta inline-flex items-center gap-2 rounded-full bg-red px-5 py-3 font-display text-sm font-semibold text-white transition hover:bg-red-700" data-sound="cta">
                   <Images className="h-4 w-4" /> View Project Gallery
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" />
@@ -227,7 +233,6 @@ export default function ProjectDeck({ projects, dark = true }: { projects: Proje
               dragElastic={0.6}
               onDragEnd={onDragEnd}
               aria-hidden={!front}
-              data-cursor={front ? "Drag" : undefined}
             >
               <div className="relative aspect-[480/310] w-full select-none">
                 <ProjectMedia project={pr} priority={i === 0} />
@@ -237,7 +242,7 @@ export default function ProjectDeck({ projects, dark = true }: { projects: Proje
                   <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-red">{pr.number} · {pr.category}</p>
                   <p className="truncate font-display text-lg font-bold tracking-tight">{pr.title}</p>
                 </div>
-                {pr.kind === "client" ? <PenTool className="h-5 w-5 shrink-0 opacity-60" aria-label="UI/UX design project" /> : <Github className="h-5 w-5 shrink-0 opacity-60" />}
+                {pr.externalUrl ? <ExternalLink className="h-5 w-5 shrink-0 opacity-60" aria-label="Live website" /> : pr.kind === "client" ? <PenTool className="h-5 w-5 shrink-0 opacity-60" aria-label="UI/UX design project" /> : <Github className="h-5 w-5 shrink-0 opacity-60" />}
               </div>
             </motion.article>
           );

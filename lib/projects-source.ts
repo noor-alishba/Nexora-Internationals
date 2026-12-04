@@ -9,6 +9,7 @@
  */
 import {
   allProjects,
+  withExternal,
   homeProjects,
   portfolioProjects,
   renumber,
@@ -83,11 +84,11 @@ export async function getHomeProjects(): Promise<Project[]> {
   return renumber(db.filter((o) => o.onHome).sort((a, b) => a.home - b.home).map((o) => o.project));
 }
 
-/** Projects page order: client / GitHub interleaved. */
+/** Projects page order: client / GitHub interleaved, plus the live websites (kept in code, not the database). */
 export async function getPortfolioProjects(): Promise<Project[]> {
   const db = await fromDatabase();
   if (!db) return portfolioProjects;
-  return renumber([...db].sort((a, b) => a.portfolio - b.portfolio).map((o) => o.project));
+  return renumber(withExternal([...db].sort((a, b) => a.portfolio - b.portfolio).map((o) => o.project)));
 }
 
 /** One project by its slug (`id`). */

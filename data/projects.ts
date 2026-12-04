@@ -8,6 +8,9 @@
  *     tools come from each project's own Word document; images are the original files supplied in
  *     /public/Nexora-Portfolio Projects/<folder>/ (filenames unchanged).
  *
+ *   • externalProjects — live websites that link straight out to the site itself (new tab). Projects page ONLY,
+ *     title only: no descriptions, technologies or personal names are shown for them.
+ *
  *   • portfolioOnlyProjects — every other folder in /public/Nexora-Portfolio Projects (21 design
  *     projects: packaging, branding, logos, print, social media…). Projects page + detail pages ONLY.
  *
@@ -20,7 +23,7 @@
  * the database; this file stays the fallback and the seed source.
  */
 
-export type ProjectVisual = "soc" | "vuln" | "files" | "csv" | "chat" | "writer" | "image";
+export type ProjectVisual = "soc" | "vuln" | "files" | "csv" | "chat" | "writer" | "image" | "site";
 export type ProjectKind = "client" | "github";
 
 export type ProjectImage = {
@@ -63,6 +66,8 @@ export type Project = {
   location?: string;
   cover?: ProjectImage;
   images?: ProjectImage[];
+  /** Live website: the card opens this URL in a new tab instead of a detail page. */
+  externalUrl?: string;
 };
 
 export const githubProjects: Project[] = [
@@ -1045,6 +1050,43 @@ export const portfolioOnlyProjects: Project[] = [
   },
 ];
 
+/* ─────────────────── Live websites (Projects page only) ─────────────────── */
+
+const liveSite = (id: string, title: string, url: string, theme: Project["theme"]): Project => ({
+  id,
+  number: "00",
+  kind: "client",
+  title,
+  category: "Live website",
+  priority: "medium",
+  summary: "",
+  description: "",
+  features: [],
+  pipeline: [],
+  tech: [],
+  visual: "site",
+  theme,
+  service: "Website",
+  externalUrl: url,
+});
+
+export const externalProjects: Project[] = [
+  liveSite("developer-portfolio", "Developer Portfolio", "https://uzairthedeveloper.netlify.app/", "navy"),
+  liveSite("brothers-bearing", "Brothers Bearing", "https://brothersbearing.com/", "blue"),
+];
+
+/** Places the live websites right after the client UI/UX website projects. */
+export function withExternal(list: Project[]): Project[] {
+  const rest = list.filter((p) => !externalProjects.some((e) => e.id === p.id));
+  let at = -1;
+  rest.forEach((p, i) => {
+    if (p.kind === "client" && (!p.service || p.service === "UI/UX Design")) at = i;
+  });
+  const out = [...rest];
+  out.splice(at + 1, 0, ...externalProjects);
+  return out;
+}
+
 /* ───────────────────────── Display orders ───────────────────────── */
 
 export const renumber = (list: Project[]): Project[] => list.map((p, i) => ({ ...p, number: String(i + 1).padStart(2, "0") }));
@@ -1078,7 +1120,7 @@ export function distribute(a: Project[], b: Project[]): Project[] {
 /** Homepage deck: Client 1–4, then GitHub 1–7. (Unchanged — the portfolio-only projects are NOT added here.) */
 export const homeProjects: Project[] = renumber([...clientProjects, ...githubProjects]);
 /** Projects page: every client portfolio project, with the GitHub projects mixed throughout. */
-export const portfolioProjects: Project[] = renumber(distribute([...clientProjects, ...portfolioOnlyProjects], githubProjects));
+export const portfolioProjects: Project[] = renumber(withExternal(distribute([...clientProjects, ...portfolioOnlyProjects], githubProjects)));
 /** Kept for backwards compatibility — same as the homepage order. */
 export const projects: Project[] = homeProjects;
 

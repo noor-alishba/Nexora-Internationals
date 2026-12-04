@@ -21,7 +21,6 @@ export default function FaqsPage() {
     <>
       <PageHero eyebrow="Frequently Asked Questions" crumbs={[{ href: "/faqs", label: "FAQs" }]} title="Everything you *want* to know." intro="Services, AI, automation, development, how we work together and technical support — all in one place." />
       <section className="section bg-paper">
-        <div aria-hidden className="bg-grid-light absolute inset-0" />
         <div className="container-site relative"><FaqExplorer /></div>
       </section>
       <CtaBand title="Still have a *question*?" text="Send us a message and a real person will get back to you." />

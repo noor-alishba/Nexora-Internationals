@@ -10,7 +10,6 @@ import Footer from "@/components/layout/Footer";
 import Preloader from "@/components/layout/Preloader";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import SoundProvider from "@/components/providers/SoundProvider";
-import Cursor from "@/components/ui/Cursor";
 import MotionProvider from "@/components/providers/MotionProvider";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 
@@ -56,7 +55,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MotionProvider><Preloader /></MotionProvider>
         <SoundProvider />
         <SmoothScroll />
-        <Cursor />
         <MotionProvider>
           <ScrollProgress />
           <Header />

@@ -23,7 +23,7 @@ export default function WhyChoose({ dark = true }: { dark?: boolean }) {
             <Reveal key={title} delay={(i % 3) * 0.08}>
               <TiltCard className={dark ? "h-full rounded-3xl border border-white/10 bg-white/[0.04] p-8" : "h-full rounded-3xl border border-navy-900/10 bg-paper p-8"}>
                 <div className="relative">
-                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-red text-white shadow-[0_10px_30px_-8px_rgba(139,30,45,.7)]">
+                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-red text-white">
                     <Icon className="h-6 w-6" />
                   </span>
                   <h3 className={dark ? "mt-7 text-2xl tracking-tight text-white" : "mt-7 text-2xl tracking-tight text-navy-900"}>{title}</h3>

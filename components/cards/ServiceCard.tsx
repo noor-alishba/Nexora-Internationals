@@ -10,7 +10,7 @@ const tones = ["bg-navy-900", "bg-red", "bg-blue-600", "bg-navy-800"];
 export default function ServiceCard({ service, index, large }: { service: Service; index: number; large?: boolean }) {
   return (
     <TiltCard className={cn("h-full rounded-[28px] text-white", tones[index % tones.length])}>
-      <Link href={`/services/${service.slug}`} className="relative flex h-full flex-col p-8 md:p-10" data-cursor="Explore">
+      <Link href={`/services/${service.slug}`} className="relative flex h-full flex-col p-8 md:p-10">
         <div aria-hidden className="bg-grid-dark absolute inset-0 opacity-40" />
         <div className="relative flex items-start justify-between">
           <span className="font-mono text-sm text-white/60">{String(index + 1).padStart(2, "0")}</span>

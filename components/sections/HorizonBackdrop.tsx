@@ -51,7 +51,7 @@ export default function HorizonBackdrop() {
       />
 
       {/* 5 · arrow constellation */}
-      <div data-hero-arrow className="absolute inset-y-0 right-0 w-full opacity-40 sm:opacity-60 md:w-[62%] md:opacity-100 lg:w-[52%]">
+      <div data-hero-arrow className="absolute inset-y-0 right-0 w-full opacity-40 sm:opacity-60 md:w-[62%] md:opacity-100 lg:w-[52%] lg:opacity-30">
         <svg viewBox="0 0 700 960" preserveAspectRatio="xMaxYMid meet" className="h-full w-full">
           <defs>
             <linearGradient id="nx-arrow" x1="0" y1="1" x2="1" y2="0">

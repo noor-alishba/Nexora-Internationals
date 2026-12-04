@@ -33,7 +33,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const p = await getProjectBySlug(slug);
   if (!p) notFound();
 
-  const list = await getPortfolioProjects();
+  // live websites open externally and have no detail page, so prev / next skips them
+  const list = (await getPortfolioProjects()).filter((x) => !x.externalUrl);
   const idx = list.findIndex((x) => x.id === p.id);
   const prev = idx >= 0 ? list[(idx - 1 + list.length) % list.length] : undefined;
   const next = idx >= 0 ? list[(idx + 1) % list.length] : undefined;
@@ -194,7 +195,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         <nav aria-label="More projects" className="border-t border-navy-900/10 bg-white">
           <div className="container-site grid gap-px sm:grid-cols-2">
             <Link href={`/projects/${prev.id}`} className="group flex items-center gap-4 py-10 pr-6">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-navy-900/15 text-navy-900 transition group-hover:-translate-x-1 group-hover:border-red group-hover:bg-red group-hover:text-white"><ArrowLeft className="h-5 w-5" /></span>
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-navy-900/15 text-navy-900 transition-colors group-hover:border-red group-hover:bg-red group-hover:text-white"><ArrowLeft className="h-5 w-5" /></span>
               <span className="min-w-0">
                 <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-navy-900/50">Previous project</span>
                 <span className="block truncate font-display text-xl font-bold text-navy-900">{prev.title}</span>

@@ -10,7 +10,7 @@ const COLORS = ["#FFFFFF", "#8B1E2D", "#8DB0FF", "#2F6BFF", "#FFFFFF"];
 
 /**
  * Interactive global-network background: drifting nodes, connection lines,
- * red data packets travelling along links, and nodes that react to the cursor.
+ * and red data packets travelling along links. It does not follow or react to the cursor.
  * Pauses when off-screen; renders one static frame for reduced-motion users.
  */
 export default function NetworkCanvas({ className, density = 1 }: { className?: string; density?: number }) {
@@ -27,7 +27,6 @@ export default function NetworkCanvas({ className, density = 1 }: { className?: 
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let nodes: Node[] = [];
     const packets: Packet[] = [];
-    const mouse = { x: -9999, y: -9999 };
     const LINK = 150;
 
     const resize = () => {
@@ -63,13 +62,6 @@ export default function NetworkCanvas({ className, density = 1 }: { className?: 
             if (!reduce && packets.length < 14 && Math.random() < 0.0009) packets.push({ a: i, b: j, t: 0, speed: 0.008 + Math.random() * 0.012 });
           }
         }
-        // cursor links
-        const mx = a.x - mouse.x, my = a.y - mouse.y;
-        const md = Math.sqrt(mx * mx + my * my);
-        if (md < 190) {
-          ctx.strokeStyle = `rgba(139,30,45,${(1 - md / 190) * 0.55})`;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-        }
       }
       // nodes
       for (const n of nodes) {
@@ -95,9 +87,6 @@ export default function NetworkCanvas({ className, density = 1 }: { className?: 
     const step = () => {
       for (const n of nodes) {
         n.x += n.vx; n.y += n.vy;
-        const dx = n.x - mouse.x, dy = n.y - mouse.y;
-        const d = Math.sqrt(dx * dx + dy * dy);
-        if (d < 120 && d > 0) { n.x += (dx / d) * 0.6; n.y += (dy / d) * 0.6; }
         if (n.x < -20) n.x = w + 20; if (n.x > w + 20) n.x = -20;
         if (n.y < -20) n.y = h + 20; if (n.y > h + 20) n.y = -20;
       }
@@ -108,12 +97,6 @@ export default function NetworkCanvas({ className, density = 1 }: { className?: 
       raf = requestAnimationFrame(loop);
     };
 
-    const onMove = (e: PointerEvent) => {
-      const r = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-    };
-    const onLeave = () => { mouse.x = -9999; mouse.y = -9999; };
-
     resize();
     if (reduce) draw();
     else raf = requestAnimationFrame(loop);
@@ -122,14 +105,10 @@ export default function NetworkCanvas({ className, density = 1 }: { className?: 
     io.observe(canvas);
     const ro = new ResizeObserver(() => { resize(); if (reduce) draw(); });
     ro.observe(canvas);
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerleave", onLeave);
 
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect(); ro.disconnect();
-      window.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerleave", onLeave);
     };
   }, [density]);
 

@@ -7,6 +7,10 @@ import SocialIcons from "@/components/ui/SocialIcons";
 import { WhatsAppBadge } from "@/components/ui/WhatsAppIcon";
 import Marquee from "@/components/ui/Marquee";
 import { Star } from "@/components/ui/Star";
+import { portfolioProjects } from "@/data/projects";
+
+/** Ticker: project names only — the part of each title before " — " (no services, no personal names), each once. */
+const projectNames = Array.from(new Set(portfolioProjects.map((p) => p.title.split(" — ")[0].trim())));
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -15,8 +19,8 @@ export default function Footer() {
       <div aria-hidden className="bg-grid-dark absolute inset-0 opacity-50" />
 
       <div className="relative border-b border-white/10 bg-red py-5">
-        <Marquee fast>
-          {["AI Solutions", "Intelligent Automation", "Software", "Web Development", "IT Solutions", "Digital Transformation"].map((t) => (
+        <Marquee duration={projectNames.length * 3.6}>
+          {projectNames.map((t) => (
             <span key={t} className="flex items-center gap-8 px-8 font-display text-2xl font-bold uppercase tracking-tight md:text-3xl">
               {t} <Star className="h-5 w-5 text-white" />
             </span>
@@ -57,7 +61,7 @@ export default function Footer() {
             <li><a href={`tel:${site.contact.phoneHref}`} className="flex items-start gap-3 hover:text-white"><Phone className="mt-0.5 h-4 w-4 text-red" />{site.contact.phone}</a></li>
             <li>
               <a href={site.contact.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={`Chat on WhatsApp: ${site.contact.whatsapp}`} className="group flex items-center gap-3 hover:text-white">
-                <WhatsAppBadge className="h-7 w-7 transition-transform duration-300 group-hover:scale-110" />
+                <WhatsAppBadge className="h-7 w-7 transition-opacity duration-300 group-hover:opacity-90" />
                 <span>WhatsApp · {site.contact.whatsapp}</span>
               </a>
             </li>
