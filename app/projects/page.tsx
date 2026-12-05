@@ -36,6 +36,7 @@ export default async function ProjectsPage() {
       <section className="section noise overflow-hidden bg-navy-950 text-white" aria-label="Interactive project deck">
         <div aria-hidden className="bg-grid-dark absolute inset-0" />
         <div className="container-site relative">
+          <h2 className="sr-only">Interactive project deck</h2>
           <ProjectDeck projects={projects} />
         </div>
       </section>

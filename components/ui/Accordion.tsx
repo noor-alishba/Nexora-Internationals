@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
@@ -39,22 +39,21 @@ export default function Accordion({ items, dark, defaultOpen = 0 }: { items: Ite
                 </span>
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={`${id}-panel`}
-                  role="region"
-                  aria-labelledby={`${id}-btn`}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden"
-                >
-                  <p className={cn("max-w-3xl pb-7 pr-14 leading-relaxed", dark ? "text-white/70" : "text-navy-900/70")}>{it.a}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Always rendered so every answer is in the initial HTML (search engines, AI crawlers, FAQ schema).
+                Same open/close animation as before; a closed panel is collapsed, inert and hidden from screen readers. */}
+            <motion.div
+              id={`${id}-panel`}
+              role="region"
+              aria-labelledby={`${id}-btn`}
+              aria-hidden={!isOpen}
+              inert={!isOpen}
+              initial={false}
+              animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              <p className={cn("max-w-3xl pb-7 pr-14 leading-relaxed", dark ? "text-white/70" : "text-navy-900/70")}>{it.a}</p>
+            </motion.div>
           </li>
         );
       })}

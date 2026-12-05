@@ -68,6 +68,8 @@ export type Project = {
   images?: ProjectImage[];
   /** Live website: the card opens this URL in a new tab instead of a detail page. */
   externalUrl?: string;
+  /** Last time the project was edited (Supabase `updated_at`). Static projects have no genuine date, so it is left undefined. */
+  updatedAt?: string;
 };
 
 export const githubProjects: Project[] = [

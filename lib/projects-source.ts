@@ -58,6 +58,7 @@ function mapRow(r: ProjectRow): Ordered {
       location: r.location ?? undefined,
       cover: r.kind === "client" ? cover : undefined,
       images: images.length ? images : undefined,
+      updatedAt: r.updated_at,
     },
   };
 }

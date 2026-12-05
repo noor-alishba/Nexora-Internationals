@@ -39,6 +39,7 @@ export default function FaqExplorer() {
         </div>
       </div>
       <div>
+        <h2 className="sr-only">Frequently asked questions</h2>
         {list.length ? (
           <Accordion key={cat + q} items={list} />
         ) : (

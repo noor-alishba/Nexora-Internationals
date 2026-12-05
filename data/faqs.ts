@@ -29,7 +29,7 @@ export const faqs: Faq[] = [
   },
   {
     category: "Company & Services",
-    q: "Do you work with businesses outside the United States?",
+    q: "Do you work with international clients?",
     a: "Yes. We work remotely with clients internationally and plan communication around your time zone.",
   },
   {

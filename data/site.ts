@@ -8,19 +8,21 @@
  */
 
 export const site: {
-  name: string; shortName: string; domain: string; url: string; tagline: string; description: string;
+  name: string; alternateNames: string[]; shortName: string; domain: string; url: string; tagline: string; description: string;
   contact: { email: string; supportEmail: string; phone: string; phoneHref: string; whatsapp: string; whatsappUrl: string; address: string };
   socials: Record<"linkedin" | "x" | "instagram" | "facebook" | "github", string>;
   foundedNote: string;
 } = {
   name: "Nexora Internationals",
+  /** Other names people use for the company. Used only as `alternateName` in structured data — the official name above stays the brand. */
+  alternateNames: ["Nexora International", "Nexora"],
   shortName: "Nexora",
   /** Set NEXT_PUBLIC_SITE_URL in Vercel to your real domain (e.g. https://www.yourdomain.com). */
   domain: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.nexora-internationals.com").replace(/^https?:\/\//, "").replace(/\/$/, ""),
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.nexora-internationals.com").replace(/\/$/, ""),
   tagline: "The Next Era of Growth & Innovation",
   description:
-    "Nexora Internationals builds AI solutions, intelligent automation, custom software and high-performance websites that help businesses work faster and grow with confidence.",
+    "Nexora Internationals is a technology company delivering AI solutions, intelligent automation, custom software, high-performance web development, and creative graphic design to help businesses innovate, streamline operations, strengthen their digital presence, and grow.",
 
   /**
    * OFFICIAL CONTACT DETAILS.
@@ -32,7 +34,7 @@ export const site: {
     supportEmail: "Nexora.internationals@gmail.com",
     phone: "03206476075",
     phoneHref: "+923206476075",
-    whatsapp: "03206476075", // shown on the site; the link below is used for clicks
+    whatsapp: "+92 320 6476075", // shown on the site; the link below is used for clicks
     whatsappUrl: "https://wa.me/923206476075",
     address: "", // leave empty to hide
   },

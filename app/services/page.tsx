@@ -27,6 +27,7 @@ export default function ServicesPage() {
 
       <section className="section bg-paper">
         <div className="container-site">
+          <h2 className="sr-only">Our services</h2>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
             {services.map((s, i) => (
               <Reveal key={s.slug} delay={(i % 3) * 0.08} className={i === 0 || i === 1 ? "lg:col-span-3" : "lg:col-span-2"}>

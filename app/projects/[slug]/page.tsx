@@ -13,6 +13,7 @@ import FlipCard from "@/components/gallery/FlipCard";
 import ProjectGallery from "@/components/gallery/ProjectGallery";
 import { getPortfolioProjects, getProjectBySlug, staticProjectSlugs } from "@/lib/projects-source";
 import { pageMeta } from "@/lib/seo";
+import { jsonLd, projectSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 
 export const revalidate = 3600;
@@ -213,6 +214,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       )}
 
       <CtaBand title="Want something like this *built* for you?" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(projectSchema(p))} />
     </>
   );
 }

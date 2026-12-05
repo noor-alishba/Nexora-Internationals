@@ -3,6 +3,7 @@ import FaqExplorer from "@/components/sections/FaqExplorer";
 import CtaBand from "@/components/sections/CtaBand";
 import { faqs } from "@/data/faqs";
 import { pageMeta } from "@/lib/seo";
+import { jsonLd } from "@/lib/schema";
 
 export const metadata = pageMeta({
   title: "FAQs",
@@ -24,7 +25,7 @@ export default function FaqsPage() {
         <div className="container-site relative"><FaqExplorer /></div>
       </section>
       <CtaBand title="Still have a *question*?" text="Send us a message and a real person will get back to you." />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqJsonLd)} />
     </>
   );
 }

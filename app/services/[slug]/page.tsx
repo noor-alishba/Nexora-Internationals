@@ -12,6 +12,7 @@ import Accordion from "@/components/ui/Accordion";
 import { getService, services } from "@/data/services";
 import { faqs } from "@/data/faqs";
 import { pageMeta } from "@/lib/seo";
+import { jsonLd, serviceSchema } from "@/lib/schema";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -138,6 +139,7 @@ export default async function ServiceDetail({ params }: Params) {
       </section>
 
       <CtaBand title={`Ready to start with *${s.title.split(" ")[0]}*?`} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(serviceSchema(s))} />
     </>
   );
 }

@@ -5,6 +5,7 @@ import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "@/styles/globals.css";
 import { site } from "@/data/site";
+import { jsonLd, siteGraph } from "@/lib/schema";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Preloader from "@/components/layout/Preloader";
@@ -34,16 +35,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#071433", width: "device-width", initialScale: 1 };
 
-const orgJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: site.name,
-  url: site.url,
-  logo: `${site.url}/images/nexora-logo-full.png`,
-  description: site.description,
-  email: site.contact.email,
-  telephone: site.contact.phoneHref,
-};
+/** Organization + WebSite (official name, alternate names, primary domain). */
+const siteJsonLd = siteGraph();
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -61,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main">{children}</main>
           <Footer />
         </MotionProvider>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(siteJsonLd)} />
       </body>
     </html>
   );

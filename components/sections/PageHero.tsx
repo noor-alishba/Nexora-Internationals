@@ -3,6 +3,7 @@ import Reveal from "@/components/animations/Reveal";
 import NetworkCanvas from "@/components/animations/NetworkCanvas";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { breadcrumbSchema, jsonLd } from "@/lib/schema";
 
 type Props = { eyebrow: string; title: string; intro: string; crumbs: { href: string; label: string }[]; titleClassName?: string };
 
@@ -33,6 +34,7 @@ export default function PageHero({ eyebrow, title, intro, crumbs, titleClassName
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/70 md:text-xl">{intro}</p>
         </Reveal>
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbSchema(crumbs))} />
     </section>
   );
 }
