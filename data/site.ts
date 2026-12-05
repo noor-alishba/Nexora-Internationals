@@ -16,8 +16,8 @@ export const site: {
   name: "Nexora Internationals",
   shortName: "Nexora",
   /** Set NEXT_PUBLIC_SITE_URL in Vercel to your real domain (e.g. https://www.yourdomain.com). */
-  domain: (process.env.NEXT_PUBLIC_SITE_URL || "https://nexorainternationals.com").replace(/^https?:\/\//, "").replace(/\/$/, ""),
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://nexorainternationals.com").replace(/\/$/, ""),
+  domain: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.nexora-internationals.com").replace(/^https?:\/\//, "").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.nexora-internationals.com").replace(/\/$/, ""),
   tagline: "The Next Era of Growth & Innovation",
   description:
     "Nexora Internationals builds AI solutions, intelligent automation, custom software and high-performance websites that help businesses work faster and grow with confidence.",
