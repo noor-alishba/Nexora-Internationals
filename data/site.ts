@@ -32,7 +32,7 @@ export const site: {
   contact: {
     email: "Nexora.internationals@gmail.com",
     supportEmail: "Nexora.internationals@gmail.com",
-    phone: "03206476075",
+    phone: "+92 320 6476075",
     phoneHref: "+923206476075",
     whatsapp: "+92 320 6476075", // shown on the site; the link below is used for clicks
     whatsappUrl: "https://wa.me/923206476075",
