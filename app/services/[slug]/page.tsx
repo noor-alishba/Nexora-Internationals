@@ -9,7 +9,10 @@ import TiltCard from "@/components/cards/TiltCard";
 import CtaBand from "@/components/sections/CtaBand";
 import Button from "@/components/ui/Button";
 import Accordion from "@/components/ui/Accordion";
+import ProjectMedia from "@/components/cards/ProjectMedia";
 import { getService, services } from "@/data/services";
+import type { Project } from "@/data/projects";
+import { getProjectBySlug } from "@/lib/projects-source";
 import { faqs } from "@/data/faqs";
 import { pageMeta } from "@/lib/seo";
 import { jsonLd, serviceSchema } from "@/lib/schema";
@@ -45,6 +48,7 @@ export default async function ServiceDetail({ params }: Params) {
   const idx = services.findIndex((x) => x.slug === s.slug);
   const related = [1, 2, 3].map((k) => services[(idx + k) % services.length]);
   const relatedFaqs = faqs.filter((f) => faqMap[s.slug]?.includes(f.category)).slice(0, 4);
+  const relatedProjects = (await Promise.all((s.relatedProjects ?? []).map((slug) => getProjectBySlug(slug)))).filter((p): p is Project => Boolean(p));
 
   return (
     <>
@@ -124,6 +128,35 @@ export default async function ServiceDetail({ params }: Params) {
         </section>
       )}
 
+      {relatedProjects.length > 0 && (
+        <section className="section noise overflow-hidden bg-navy-950 text-white">
+          <div aria-hidden className="bg-grid-dark absolute inset-0" />
+          <div className="container-site relative">
+            <SectionHeading dark eyebrow="Related Projects" title="See it in *practice*." className="mb-12" />
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {relatedProjects.map((p, i) => (
+                <Reveal key={p.id} delay={(i % 3) * 0.08}>
+                  <Link href={`/projects/${p.id}`} data-sound-hover className="group block overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] transition-colors hover:border-red">
+                    <span className="relative block aspect-[480/310] overflow-hidden">
+                      <span className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]">
+                        <ProjectMedia project={p} sizes="(min-width: 1024px) 400px, (min-width: 768px) 46vw, 92vw" />
+                      </span>
+                    </span>
+                    <span className="flex items-center justify-between gap-4 p-6">
+                      <span className="min-w-0">
+                        <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-blue-300">{p.category}</span>
+                        <span className="mt-2 block font-display text-lg font-semibold tracking-tight text-white">{p.title}</span>
+                      </span>
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-red text-white transition-transform group-hover:rotate-45"><ArrowUpRight className="h-4 w-4" /></span>
+                    </span>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="section bg-paper">
         <div className="container-site">
           <SectionHeading eyebrow="Related Services" title="Often paired *with* this." className="mb-12" />
@@ -138,7 +171,7 @@ export default async function ServiceDetail({ params }: Params) {
         </div>
       </section>
 
-      <CtaBand title={`Ready to start with *${s.title.split(" ")[0]}*?`} />
+      <CtaBand title={`Ready to start your ${s.title.split(" ").map((w) => `*${w}*`).join(" ")} project?`} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(serviceSchema(s))} />
     </>
   );

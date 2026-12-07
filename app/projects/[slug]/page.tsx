@@ -12,6 +12,7 @@ import ProjectVisual from "@/components/cards/ProjectVisual";
 import FlipCard from "@/components/gallery/FlipCard";
 import ProjectGallery from "@/components/gallery/ProjectGallery";
 import { getPortfolioProjects, getProjectBySlug, staticProjectSlugs } from "@/lib/projects-source";
+import { services } from "@/data/services";
 import { pageMeta } from "@/lib/seo";
 import { jsonLd, projectSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
@@ -40,6 +41,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const prev = idx >= 0 ? list[(idx - 1 + list.length) % list.length] : undefined;
   const next = idx >= 0 ? list[(idx + 1) % list.length] : undefined;
   const isClient = p.kind === "client";
+  // services whose published work this project demonstrates (mapping lives in data/services.ts)
+  const relatedServices = services.filter((s) => s.relatedProjects?.includes(p.id));
 
   return (
     <>
@@ -83,6 +86,20 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                       {isClient ? <><PenTool className="h-4 w-4 text-red" /> Client project · {p.service ?? "UI/UX Design"}</> : <><Github className="h-4 w-4" /> Open-source GitHub project</>}
                     </dd>
                   </div>
+                  {relatedServices.length > 0 && (
+                    <div>
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">{relatedServices.length > 1 ? "Related services" : "Related service"}</dt>
+                      <dd className="mt-1">
+                        <ul className="space-y-1">
+                          {relatedServices.map((s) => (
+                            <li key={s.slug}>
+                              <Link href={`/services/${s.slug}`} className="link-underline font-medium text-white transition-colors hover:text-red-300">{s.title}</Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </div>
+                  )}
                   {p.client && (
                     <div>
                       <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">Client</dt>
@@ -151,7 +168,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               <SectionHeading
                 dark
                 eyebrow="Project Gallery"
-                title={`${p.images.length} designs, *flipped* open.`}
+                title={`${p.images.length} ${p.images.length === 1 ? "design" : "designs"}, *flipped* open.`}
                 intro={isScreenshot(p) ? "Hover a card on desktop — or tap it on mobile — to flip it. Open any page to scroll the full-length design." : "Hover a card on desktop — or tap it on mobile — to flip it. Open any design to view it full size."}
                 className="mb-16"
               />

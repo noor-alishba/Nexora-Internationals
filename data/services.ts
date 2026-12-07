@@ -20,6 +20,8 @@ export type Service = {
   capabilities: { title: string; text: string }[];
   benefits: string[];
   approach: string[];
+  /** Slugs of project detail pages that show this service in practice (shown as "Related projects"). */
+  relatedProjects?: string[];
 };
 
 export const services: Service[] = [
@@ -51,6 +53,7 @@ export const services: Service[] = [
       "Model choices made for cost, speed and privacy — not hype",
     ],
     approach: ["Use-case discovery", "Data & model selection", "Prototype & evaluate", "Production build", "Monitor & improve"],
+    relatedProjects: ["soc-aid", "vulnerability-triage-agent", "decode-labs-chatbot", "decode-labs-writer", "decode-labs-image-studio"],
   },
   {
     slug: "intelligent-automation",
@@ -80,6 +83,7 @@ export const services: Service[] = [
       "Clear run logs so you always know what happened",
     ],
     approach: ["Map the process", "Design the workflow", "Build & connect", "Test with real data", "Hand over & support"],
+    relatedProjects: ["n8n-file-automation", "universal-csv-automation"],
   },
   {
     slug: "software-development",
@@ -109,6 +113,7 @@ export const services: Service[] = [
       "Lower long-term cost than stacking subscriptions",
     ],
     approach: ["Requirements", "Architecture", "Iterative sprints", "QA & testing", "Launch & maintain"],
+    relatedProjects: ["vulnerability-triage-agent", "soc-aid"],
   },
   {
     slug: "web-development",
@@ -138,6 +143,7 @@ export const services: Service[] = [
       "Easy-to-update content and configuration",
     ],
     approach: ["Discovery & content", "Design system", "Development", "SEO & performance", "Launch & support"],
+    relatedProjects: ["saakin-technologies-website", "gulf-shore-real-estate", "multi-task-solutions-website", "work-excellence-website"],
   },
   {
     slug: "custom-technology-solutions",
@@ -196,6 +202,7 @@ export const services: Service[] = [
       "Clear guidance on technology decisions",
     ],
     approach: ["Assess", "Plan", "Implement", "Monitor", "Support"],
+    relatedProjects: ["soc-aid", "vulnerability-triage-agent"],
   },
   {
     slug: "business-process-automation",
@@ -225,6 +232,7 @@ export const services: Service[] = [
       "Teams freed for higher-value work",
     ],
     approach: ["Map", "Prioritise", "Automate", "Measure", "Refine"],
+    relatedProjects: ["universal-csv-automation"],
   },
   {
     slug: "digital-transformation",
